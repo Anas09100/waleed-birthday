@@ -1,47 +1,40 @@
-```html
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Waleed — The Birthday Edition</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --bg:#090a13;
   --gold:#eac77f;
-  --rose:#d995ad;
   --text:#f8f3ed;
   --muted:#bdb5c5;
 }
-
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-
 body {
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:'DM Sans',sans-serif;
 }
-
 body:before {
   content:"";
   position:fixed;
   inset:0;
   z-index:-1;
   background:
-    radial-gradient(ellipse at 12% 10%,#392344 0,transparent 35%),
-    radial-gradient(ellipse at 88% 65%,#34213e 0,transparent 35%),
+    radial-gradient(ellipse at 12% 10%,#392344,transparent 35%),
+    radial-gradient(ellipse at 88% 65%,#34213e,transparent 35%),
     #090a13;
 }
-
-a { color:inherit; text-decoration:none; }
 button { font:inherit; cursor:pointer; }
-.serif,h1,h2,h3 { font-family:'Playfair Display',serif; }
+h1,h2,h3 { font-family:'Playfair Display',serif; }
 
 #gate {
   min-height:100vh;
@@ -49,7 +42,6 @@ button { font:inherit; cursor:pointer; }
   place-items:center;
   padding:22px;
 }
-
 .gate-card {
   width:min(550px,100%);
   padding:clamp(28px,6vw,54px);
@@ -59,9 +51,7 @@ button { font:inherit; cursor:pointer; }
   background:linear-gradient(145deg,#1c1b2b,#0d0e19);
   box-shadow:0 30px 100px #0009;
 }
-
 .crown { font-size:44px; color:var(--gold); }
-
 .eyebrow {
   font-size:11px;
   letter-spacing:4px;
@@ -69,26 +59,19 @@ button { font:inherit; cursor:pointer; }
   color:var(--gold);
   font-weight:700;
 }
-
 .gate-card h1 {
   font-size:clamp(42px,9vw,66px);
   line-height:1.05;
   font-weight:500;
   margin:18px 0;
 }
-
-.gate-card p {
-  color:#d0c9d7;
-  line-height:1.7;
-}
-
+.gate-card p { color:#d0c9d7; line-height:1.7; }
 .entry {
   display:flex;
   gap:9px;
   margin:27px auto 8px;
   max-width:410px;
 }
-
 .entry input {
   flex:1;
   min-width:0;
@@ -99,7 +82,6 @@ button { font:inherit; cursor:pointer; }
   color:white;
   outline:none;
 }
-
 .entry button,.primary {
   border:0;
   border-radius:40px;
@@ -108,13 +90,11 @@ button { font:inherit; cursor:pointer; }
   color:#21182a;
   font-weight:700;
 }
-
 #hint {
   font-size:12px;
   color:#c6b8c7;
   min-height:18px;
 }
-
 #experience { display:none; }
 
 .nav {
@@ -129,21 +109,14 @@ button { font:inherit; cursor:pointer; }
   backdrop-filter:blur(14px);
   border-bottom:1px solid #ffffff12;
 }
-
 .brand {
   letter-spacing:2px;
   font-size:12px;
   color:var(--gold);
   font-weight:700;
 }
-
-.nav nav {
-  display:flex;
-  gap:17px;
-  flex-wrap:wrap;
-}
-
-.nav a { color:#e9e0ec; font-size:12px; }
+.nav nav { display:flex; gap:17px; flex-wrap:wrap; }
+.nav a { color:#e9e0ec; font-size:12px; text-decoration:none; }
 
 .hero {
   min-height:80vh;
@@ -151,9 +124,7 @@ button { font:inherit; cursor:pointer; }
   place-items:center;
   text-align:center;
   padding:80px 22px;
-  position:relative;
 }
-
 .hero h1 {
   font-size:clamp(55px,12vw,112px);
   line-height:.98;
@@ -161,9 +132,7 @@ button { font:inherit; cursor:pointer; }
   margin:25px 0;
   color:var(--gold);
 }
-
 .hero h1 span { color:#fff; }
-
 .hero p {
   font-size:clamp(16px,2.5vw,20px);
   line-height:1.8;
@@ -171,9 +140,7 @@ button { font:inherit; cursor:pointer; }
   max-width:650px;
   margin:0 auto 28px;
 }
-
 .hero-symbol { font-size:55px; margin:20px; }
-
 .scroll {
   font-size:11px;
   letter-spacing:3px;
@@ -181,24 +148,19 @@ button { font:inherit; cursor:pointer; }
   color:#c6b6c8;
   margin-top:36px;
 }
-
 section {
   width:min(1080px,90%);
   margin:0 auto;
   padding:70px 0;
 }
-
 .heading { text-align:center; margin-bottom:30px; }
-
 .heading h2 {
   font-size:clamp(32px,5vw,46px);
   font-weight:500;
   margin:10px 0;
   color:var(--gold);
 }
-
-.heading p { color:var(--muted); margin:0; line-height:1.6; }
-
+.heading p { color:var(--muted); line-height:1.6; }
 .panel {
   background:linear-gradient(145deg,#171827,#10111d);
   border:1px solid #d7b46b40;
@@ -206,7 +168,6 @@ section {
   padding:clamp(24px,5vw,42px);
   box-shadow:0 20px 55px #0004;
 }
-
 .dua {
   text-align:center;
   max-width:850px;
@@ -216,7 +177,6 @@ section {
   line-height:1.8;
   color:#f3eaf1;
 }
-
 .dua small {
   display:block;
   font:12px 'DM Sans',sans-serif;
@@ -225,57 +185,48 @@ section {
   margin-top:20px;
   text-transform:uppercase;
 }
-
 .gallery {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:16px;
 }
-
 .tile {
   aspect-ratio:4/5;
   border-radius:18px;
   overflow:hidden;
-  background:linear-gradient(145deg,#292139,#131522);
+  background:#292139;
   border:1px solid #d8b66a55;
 }
-
 .tile img {
   display:block;
   width:100%;
   height:100%;
   object-fit:cover;
 }
-
 .cards {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:15px;
 }
-
 .card {
   padding:24px 21px;
   border-radius:18px;
   background:#171827;
   border:1px solid #ffffff17;
 }
-
 .card .emoji { font-size:30px; }
-
 .card h3 {
   font-size:22px;
   font-weight:500;
   color:var(--gold);
   margin:13px 0 8px;
 }
-
 .card p {
   font-size:14px;
   line-height:1.7;
   color:#c9c1d0;
   margin:0;
 }
-
 .tag {
   display:inline-block;
   font-size:10px;
@@ -287,14 +238,12 @@ section {
   border-radius:20px;
   margin-top:15px;
 }
-
 .timeline {
   max-width:760px;
   margin:auto;
   display:grid;
   gap:13px;
 }
-
 .moment {
   display:grid;
   grid-template-columns:48px 1fr;
@@ -305,7 +254,6 @@ section {
   background:#171827;
   border:1px solid #ffffff16;
 }
-
 .moment .num {
   width:42px;
   height:42px;
@@ -316,21 +264,18 @@ section {
   color:var(--gold);
   font-weight:700;
 }
-
 .moment h3 {
   margin:0 0 6px;
   color:var(--gold);
   font-weight:500;
   font-size:20px;
 }
-
 .moment p {
   margin:0;
   color:#c9c1d0;
   font-size:14px;
   line-height:1.65;
 }
-
 .quote {
   text-align:center;
   max-width:820px;
@@ -340,13 +285,11 @@ section {
   border-radius:22px;
   background:linear-gradient(140deg,#21182b,#111321);
 }
-
 .quote blockquote {
   font:clamp(22px,4vw,32px)/1.5 'Playfair Display',serif;
   margin:0;
   color:#f8edf3;
 }
-
 .quote span {
   display:block;
   color:var(--gold);
@@ -355,19 +298,15 @@ section {
   letter-spacing:2px;
   text-transform:uppercase;
 }
-
 .gift-wrap { text-align:center; }
-
 .gift {
   font-size:80px;
   display:inline-block;
   animation:bob 2s ease-in-out infinite;
 }
-
 @keyframes bob {
   50% { transform:translateY(-10px) rotate(4deg); }
 }
-
 #letter {
   display:none;
   max-width:680px;
@@ -375,17 +314,13 @@ section {
   line-height:1.8;
   color:#eee2ee;
 }
-
 .final { text-align:center; }
-
 .final h2 {
   font-size:clamp(35px,7vw,62px);
   color:var(--gold);
   font-weight:500;
 }
-
 .final p { color:#d5cbd9; line-height:1.8; }
-
 footer {
   text-align:center;
   padding:35px;
@@ -393,7 +328,6 @@ footer {
   font-size:12px;
   border-top:1px solid #ffffff10;
 }
-
 .confetti {
   position:fixed;
   top:-20px;
@@ -401,21 +335,15 @@ footer {
   pointer-events:none;
   animation:fall linear forwards;
 }
-
 @keyframes fall {
-  to {
-    transform:translateY(110vh) rotate(700deg);
-    opacity:0;
-  }
+  to { transform:translateY(110vh) rotate(700deg); opacity:0; }
 }
-
 @media(max-width:720px) {
   .nav nav { display:none; }
   .gallery,.cards { grid-template-columns:1fr 1fr; }
   .entry { flex-direction:column; }
   .entry button { padding:15px; }
 }
-
 @media(max-width:450px) {
   .gallery,.cards { grid-template-columns:1fr; }
   .tile { aspect-ratio:5/4; }
@@ -433,10 +361,9 @@ footer {
     <p>Some surprises are too special to leave unlocked.<br>Enter your secret password to begin.</p>
 
     <form class="entry" onsubmit="unlock(event)">
-      <input id="password" type="password" placeholder="Your secret password" aria-label="Password">
+      <input id="password" type="password" placeholder="Your secret password" aria-label="Password" required>
       <button type="submit">Unlock ↗</button>
     </form>
-
     <div id="hint">A little celebration is waiting inside ✨</div>
   </div>
 </div>
@@ -471,7 +398,6 @@ footer {
     <h2>A Dua for You</h2>
     <p>Wishing you goodness in every chapter ahead.</p>
   </div>
-
   <div class="panel dua">
     May Allah bless you with a long, healthy, and beautiful life. May He fill your days with happiness, your heart with peace, your efforts with success, and your home with barakah. May He protect you, guide you, and grant you more blessings than you can count. Ameen.
     <small>With best wishes, always</small>
@@ -484,19 +410,10 @@ footer {
     <h2>The Photo Album</h2>
     <p>Our favourite snapshots, all in one place.</p>
   </div>
-
   <div class="gallery">
-    <div class="tile">
-      <img src="photo1.jpeg" alt="Waleed memory 1">
-    </div>
-
-    <div class="tile">
-      <img src="photo2.jpeg" alt="Waleed memory 2">
-    </div>
-
-    <div class="tile">
-      <img src="photo3.jpeg" alt="Waleed memory 3">
-    </div>
+    <div class="tile"><img src="photo1.jpeg" alt="Waleed memory 1"></div>
+    <div class="tile"><img src="photo2.jpeg" alt="Waleed memory 2"></div>
+    <div class="tile"><img src="photo3.jpeg" alt="Waleed memory 3"></div>
   </div>
 </section>
 
@@ -519,4 +436,136 @@ footer {
     <div class="moment">
       <div class="num">02</div>
       <div>
-        <h3
+        <h3>Random Adventures</h3>
+        <p>Do you remember when we bunked class, went out to eat pizza, and then headed to the park? We had so much fun, enjoyed every moment, and made a memory we'll never forget! 🍕😂❤️</p>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="num">03</div>
+      <div>
+        <h3>The Little Things</h3>
+        <p>Do you remember all those random conversations, endless jokes, unexpected adventures, and moments when we couldn't stop laughing? We never planned these memories, but somehow they became some of our favourite moments. Here's to making many more unforgettable memories together! 😂❤️</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="funny">
+  <div class="heading">
+    <div class="eyebrow">The comedy archive</div>
+    <h2>Funny Moments</h2>
+    <p>Some memories are simply too funny to forget.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">😂</div>
+      <h3>English Class</h3>
+      <p>Remember when our English teacher kicked us out of class, and then invited us for tea? 😂☕</p>
+      <span class="tag">Unforgettable</span>
+    </div>
+    <div class="card">
+      <div class="emoji">📚</div>
+      <h3>Zero Marks</h3>
+      <p>Remember when Meme Farhana gave us zero marks on our project? 😂</p>
+      <span class="tag">Legendary</span>
+    </div>
+    <div class="card">
+      <div class="emoji">🤣</div>
+      <h3>Sir Khalid</h3>
+      <p>Remember when Sir Khalid kicked us out of the class, but then called us back in again? 😂</p>
+      <span class="tag">Classic</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="quote">
+    <blockquote>
+      “Good friends make ordinary days become extraordinary memories.”
+    </blockquote>
+    <span>Here's to our friendship</span>
+  </div>
+</section>
+
+<section id="gift">
+  <div class="heading">
+    <div class="eyebrow">One last thing</div>
+    <h2>A Little Surprise</h2>
+    <p>There's a birthday message waiting for you.</p>
+  </div>
+
+  <div class="gift-wrap">
+    <div class="gift">🎁</div>
+    <br>
+    <button class="primary" onclick="openLetter()">Open Your Surprise ✨</button>
+    <div id="letter" class="panel">
+      <h2 style="color:var(--gold)">Dear Waleed,</h2>
+      <p>
+        Happy Birthday! I hope this year brings you happiness, success,
+        peace, and countless reasons to smile. Thank you for all the
+        laughs, random adventures, and memories. May Allah bless every
+        step you take and make all your good wishes come true.
+      </p>
+      <p><strong>Have an amazing birthday! 🎂❤️</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="eyebrow">The beginning of another chapter</div>
+  <h2>Happy Birthday, Waleed! 🎂</h2>
+  <p>May your next chapter be your best one yet.</p>
+</section>
+
+<footer>
+  Made with friendship, memories, and lots of laughter. ✦
+</footer>
+
+</div>
+
+<script>
+function unlock(event) {
+  event.preventDefault();
+
+  const password = document.getElementById("password").value;
+  const hint = document.getElementById("hint");
+
+  if (password === "00910") {
+    document.getElementById("gate").style.display = "none";
+    document.getElementById("experience").style.display = "block";
+    window.scrollTo(0, 0);
+    celebrate();
+  } else {
+    hint.textContent = "That password isn't correct. Try again! ✨";
+    document.getElementById("password").value = "";
+  }
+}
+
+function openLetter() {
+  const letter = document.getElementById("letter");
+  letter.style.display = "block";
+  celebrate();
+}
+
+function celebrate() {
+  const symbols = ["🎉", "✨", "💛", "🎊", "⭐"];
+
+  for (let i = 0; i < 35; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.animationDuration = (2 + Math.random() * 3) + "s";
+    piece.style.fontSize = (14 + Math.random() * 18) + "px";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 5500);
+  }
+}
+</script>
+
+</body>
+</html>
