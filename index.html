@@ -196,12 +196,25 @@ section {
   overflow:hidden;
   background:#292139;
   border:1px solid #d8b66a55;
+  position:relative;
 }
 .tile img {
   display:block;
   width:100%;
   height:100%;
   object-fit:cover;
+}
+.photo-error {
+  display:none;
+  position:absolute;
+  inset:0;
+  padding:15px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#f3eaf1;
+  font-size:14px;
+  line-height:1.6;
 }
 .cards {
   display:grid;
@@ -360,8 +373,17 @@ footer {
     <h1>For <span style="color:var(--gold)">Waleed</span></h1>
     <p>Some surprises are too special to leave unlocked.<br>Enter your secret password to begin.</p>
 
-    <form class="entry" onsubmit="unlock(event)">
-      <input id="password" type="password" placeholder="Your secret password" aria-label="Password" required>
+    <form class="entry" onsubmit="unlock(event)" autocomplete="off">
+      <input
+        id="password"
+        type="password"
+        name="birthday-access-code"
+        placeholder="Your secret password"
+        aria-label="Password"
+        autocomplete="new-password"
+        autocapitalize="off"
+        spellcheck="false"
+        required>
       <button type="submit">Unlock ↗</button>
     </form>
     <div id="hint">A little celebration is waiting inside ✨</div>
@@ -410,10 +432,23 @@ footer {
     <h2>The Photo Album</h2>
     <p>Our favourite snapshots, all in one place.</p>
   </div>
+
   <div class="gallery">
-    <div class="tile"><img src="photo1.jpeg" alt="Waleed memory 1"></div>
-    <div class="tile"><img src="photo2.jpeg" alt="Waleed memory 2"></div>
-    <div class="tile"><img src="photo3.jpeg" alt="Waleed memory 3"></div>
+    <div class="tile">
+      <img src="./photo1.jpeg" alt="Waleed memory 1" loading="eager"
+           onerror="showPhotoError(this)">
+      <div class="photo-error">Photo 1 not found.<br>Check the filename: photo1.jpeg</div>
+    </div>
+    <div class="tile">
+      <img src="./photo2.jpeg" alt="Waleed memory 2" loading="eager"
+           onerror="showPhotoError(this)">
+      <div class="photo-error">Photo 2 not found.<br>Check the filename: photo2.jpeg</div>
+    </div>
+    <div class="tile">
+      <img src="./photo3.jpeg" alt="Waleed memory 3" loading="eager"
+           onerror="showPhotoError(this)">
+      <div class="photo-error">Photo 3 not found.<br>Check the filename: photo3.jpeg</div>
+    </div>
   </div>
 </section>
 
@@ -503,12 +538,18 @@ footer {
     <div id="letter" class="panel">
       <h2 style="color:var(--gold)">Dear Waleed,</h2>
       <p>
-        Happy Birthday! I hope this year brings you happiness, success,
-        peace, and countless reasons to smile. Thank you for all the
-        laughs, random adventures, and memories. May Allah bless every
-        step you take and make all your good wishes come true.
+        Happy Birthday! I hope this new year of your life brings you
+        beautiful opportunities, unforgettable memories, and success
+        in everything you work towards. Thank you for the laughter,
+        the random adventures, and all the little moments that turned
+        into great memories. May Allah always guide you, protect you,
+        and fill your life with happiness, peace, and barakah.
       </p>
-      <p><strong>Have an amazing birthday! 🎂❤️</strong></p>
+      <p>
+        Keep being the amazing person you are. Here's to more laughs,
+        more adventures, and many more memories ahead!
+      </p>
+      <p><strong>Have the best birthday ever! 🎂❤️</strong></p>
     </div>
   </div>
 </section>
@@ -526,6 +567,14 @@ footer {
 </div>
 
 <script>
+function showPhotoError(img) {
+  img.style.display = "none";
+  const message = img.nextElementSibling;
+  if (message) {
+    message.style.display = "flex";
+  }
+}
+
 function unlock(event) {
   event.preventDefault();
 
@@ -535,6 +584,7 @@ function unlock(event) {
   if (password === "00910") {
     document.getElementById("gate").style.display = "none";
     document.getElementById("experience").style.display = "block";
+    document.getElementById("password").value = "";
     window.scrollTo(0, 0);
     celebrate();
   } else {
